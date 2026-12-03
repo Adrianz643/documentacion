@@ -3,7 +3,11 @@
 
 import nodemailer, { type Transporter } from 'nodemailer';
 import { env } from '../config/env';
-import { plantillaAlertaFielVencimiento, plantillaRecuperacionPassword } from '../utils/mailTemplates';
+import {
+  plantillaAlertaFielVencimiento,
+  plantillaAlertaIntegridad,
+  plantillaRecuperacionPassword,
+} from '../utils/mailTemplates';
 
 let transporter: Transporter | null = null;
 let avisoConfigFaltanteMostrado = false;
@@ -47,6 +51,14 @@ export async function enviarCorreoRecuperacionPassword(
   resetUrl: string,
 ): Promise<void> {
   const { asunto, html } = plantillaRecuperacionPassword(nombre, resetUrl);
+  await enviar(destinatario, asunto, html);
+}
+
+export async function enviarCorreoAlertaIntegridad(
+  destinatario: string,
+  params: Parameters<typeof plantillaAlertaIntegridad>[0],
+): Promise<void> {
+  const { asunto, html } = plantillaAlertaIntegridad(params);
   await enviar(destinatario, asunto, html);
 }
 

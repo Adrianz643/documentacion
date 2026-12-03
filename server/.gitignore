@@ -7,3 +7,6 @@ dist/
 # nunca deben subirse a un repositorio de git.
 uploads/
 backups/
+
+# Estado local de los avisos de integridad (el manifiesto y public.pem SI se versionan).
+integrity/estado.json

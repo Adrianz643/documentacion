@@ -1,6 +1,8 @@
 {
   "name": "gestion-documental-hegewisch",
   "version": "0.0.0",
+  "author": "Adrian Alejandro Vazquez Zambrano",
+  "license": "SEE LICENSE.md",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

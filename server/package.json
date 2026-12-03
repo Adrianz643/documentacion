@@ -3,12 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "Backend Node.js/Express/TypeScript del sistema gdprod (IAM, autenticacion y autorizacion) que sirve tambien el build de Angular",
+  "author": "Adrian Alejandro Vazquez Zambrano",
+  "license": "SEE LICENSE.md",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "integrity:keygen": "tsx scripts/integrity.ts keygen",
+    "integrity:sign": "tsx scripts/integrity.ts sign",
+    "integrity:verify": "tsx scripts/integrity.ts verify"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

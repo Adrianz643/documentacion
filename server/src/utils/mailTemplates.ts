@@ -75,6 +75,60 @@ export function plantillaRecuperacionPassword(nombre: string, resetUrl: string):
   };
 }
 
+function escaparHtml(texto: string): string {
+  return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+export function plantillaAlertaIntegridad(params: {
+  estado: 'modificado' | 'firma_invalida';
+  detalle: string;
+  modificados: string[];
+  agregados: string[];
+  eliminados: string[];
+  huellaClave: string | null;
+  servidor: string;
+  appUrl: string;
+}): { asunto: string; html: string } {
+  const { estado, detalle, modificados, agregados, eliminados, huellaClave, servidor, appUrl } = params;
+  const MAX = 25;
+
+  const lista = (titulo: string, archivos: string[]): string => {
+    if (archivos.length === 0) return '';
+    const items = archivos.slice(0, MAX).map((f) => `<li style="margin:0 0 4px;">${escaparHtml(f)}</li>`).join('');
+    const resto = archivos.length > MAX ? `<li style="margin:0;">… y ${archivos.length - MAX} más</li>` : '';
+    return `
+      <p style="margin:0 0 6px; font-size:13px; font-weight:700; color:${AZUL_OSCURO};">${titulo} (${archivos.length})</p>
+      <ul style="margin:0 0 16px; padding-left:20px; font-size:12px; color:${GRIS_TEXTO}; font-family:Consolas, monospace;">${items}${resto}</ul>`;
+  };
+
+  const contenido = `
+    <h1 style="margin:0 0 16px; font-size:20px; font-weight:800; color:${AZUL_OSCURO};">Se detectaron cambios en el código</h1>
+    <p style="margin:0 0 20px; font-size:14px; line-height:1.6; color:${GRIS_TEXTO};">
+      La verificación de integridad detectó que el código instalado ya no coincide con el que firmaste al entregarlo.
+      ${escaparHtml(detalle)}
+    </p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FDECEA; border-radius:8px; margin:0 0 20px;">
+      <tr>
+        <td style="padding:14px 18px; font-size:12px; color:#8A1C12; line-height:1.7;">
+          <strong>Servidor:</strong> ${escaparHtml(servidor)}<br />
+          <strong>URL:</strong> ${escaparHtml(appUrl)}<br />
+          <strong>Fecha:</strong> ${new Date().toISOString()}<br />
+          <strong>Huella de la clave pública instalada:</strong> ${escaparHtml(huellaClave ?? 'no disponible')}
+        </td>
+      </tr>
+    </table>
+    ${estado === 'firma_invalida' ? '' : lista('Modificados', modificados) + lista('Agregados', agregados) + lista('Eliminados', eliminados)}
+    <p style="margin:0; font-size:12px; color:${GRIS_TEXTO};">
+      Compara la huella de arriba con la de tu clave pública. Si no coincide, además de editar el código
+      reemplazaron la clave con la que se verifica.
+    </p>
+  `;
+  return {
+    asunto: `⚠ Código modificado en ${servidor} - Gestión Documental Hegewisch`,
+    html: layout('Cambios detectados en el código', contenido),
+  };
+}
+
 export function plantillaAlertaFielVencimiento(params: {
   nombreTitular: string;
   diasRestantes: number;

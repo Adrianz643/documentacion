@@ -12,10 +12,12 @@ function required(name: string): string {
   return value;
 }
 
+const isProduction = process.env.NODE_ENV === 'production';
+
 export const env = {
   port: Number(process.env.PORT ?? 3000),
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  isProduction: process.env.NODE_ENV === 'production',
+  isProduction,
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:4200',
   angularDistPath: process.env.ANGULAR_DIST_PATH ?? null,
   appUrl: process.env.APP_URL ?? 'http://localhost:4200',
@@ -41,6 +43,14 @@ export const env = {
     user: process.env.SMTP_USER ?? null,
     pass: process.env.SMTP_PASS ?? null,
     from: process.env.EMAIL_FROM ?? 'Gestión Documental <no-reply@gdprod.local>',
+  },
+  integrity: {
+    // Correo de respaldo si el manifiesto firmado no trae uno (normalmente el destino sale del manifiesto).
+    alertEmail: process.env.INTEGRITY_ALERT_EMAIL ?? null,
+    // Por defecto solo avisa por correo en produccion, para no enviar uno por cada guardado en desarrollo.
+    alertEmailEnabled: process.env.INTEGRITY_ALERT_EMAIL_ENABLED
+      ? process.env.INTEGRITY_ALERT_EMAIL_ENABLED === 'true'
+      : isProduction,
   },
   backups: {
     dir: process.env.BACKUPS_DIR ?? path.join(__dirname, '../../backups'),

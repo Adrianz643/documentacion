@@ -9,6 +9,7 @@ import { iniciarJobFielVencimiento } from './jobs/fielVencimiento.job';
 import { iniciarJobDeclaracionesMensuales } from './jobs/declaracionesMensuales.job';
 import { iniciarJobFacturasVencimiento } from './jobs/facturasVencimiento.job';
 import { iniciarJobPurgaPapelera } from './jobs/papeleraPurge.job';
+import { iniciarJobIntegridad } from './jobs/integridad.job';
 
 async function bootstrap(): Promise<void> {
   await pool.query('SELECT 1');
@@ -23,6 +24,7 @@ async function bootstrap(): Promise<void> {
   iniciarJobFacturasVencimiento();
   iniciarJobPurgaPapelera();
   iniciarJobBackup();
+  iniciarJobIntegridad();
 }
 
 bootstrap().catch((error: unknown) => {
