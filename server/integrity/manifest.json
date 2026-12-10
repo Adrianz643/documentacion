@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generadoEn": "2026-12-10T13:49:50.775Z",
+  "generadoEn": "2026-12-10T13:56:44.827Z",
   "alertEmail": "adrian.ale.1130@gmail.com",
   "archivos": {
     ".editorconfig": "08fe692cae5731d5ff601317e427ce338b9879472552ad1c9e41e8146a99d9d8",
@@ -268,7 +268,7 @@
     "src/app/features/empresas-chinas/empresas-chinas.routes.ts": "a678f43ca9a80a6a721d4d77beb07cd54c0c059d607739dc38cb3a2609b971a5",
     "src/app/features/empresas-chinas/empresas-list-all/empresas-list-all.component.html": "8db03455f46a81612e05dc9a692a88abc00c86a00069f0ce036539a7cbc82f46",
     "src/app/features/empresas-chinas/empresas-list-all/empresas-list-all.component.scss": "4dbe372173ec382a088403909069a4b2dbaef2935280816cefe1ac32fe492962",
-    "src/app/features/empresas-chinas/empresas-list-all/empresas-list-all.component.ts": "40186235362edb493f5273ab2bd12892edffaa606d5aa061f6c9cc36b972843d",
+    "src/app/features/empresas-chinas/empresas-list-all/empresas-list-all.component.ts": "df78ea6d292ed199341c63ac85943df646798979e423a11435cfef4799ff9bc2",
     "src/app/features/empresas-chinas/etapa-dinamica/etapa-dinamica.component.html": "9145fe98941700c69784333e198169574bc6107bca96ab67138e227c44f973c0",
     "src/app/features/empresas-chinas/etapa-dinamica/etapa-dinamica.component.scss": "70d24b4fbbd607c05c0816a7ddde55c1a03f98e210ea322a90d262bcee3beed8",
     "src/app/features/empresas-chinas/etapa-dinamica/etapa-dinamica.component.ts": "2486f159580c962904de3315aec11bf9b0230ad7d57a6842c20632215f2bb038",
@@ -331,5 +331,5 @@
     "tsconfig.app.json": "5ece380d9e13c55ad0b11ab26d629af3f229ad56cf70bcd006e77d857699eaaf",
     "tsconfig.json": "2ca6fb8277e4834a60428dd938708cff8ad3ee798207c0bdbde1135bc43cd468"
   },
-  "firma": "+8OgRMKy5ha4ypEulDpjop5gmRcCBU7SVSIZjU46I/vUXCdp9WRF+AY5JFX9/zFmFDB0GFbjnNGPZhbwq/qTAg=="
+  "firma": "pTg3Vhz9xgkrzOgZuOhrSwwuM0xjEIixrrDm9TdsckvzugB49M8tZsFJqD8FeGNGU1HbgOe06fCo/kuKQf8bBw=="
 }

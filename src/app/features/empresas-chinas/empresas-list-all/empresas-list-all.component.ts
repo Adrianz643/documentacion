@@ -177,7 +177,7 @@ export class EmpresasListAllComponent implements OnInit {
 
       if (!documentos.length) continue;
 
-      const carpeta = zip.folder(`Etapa ${etapa.etapaNum}`)!;
+      const carpeta = zip.folder(this.nombreCarpetaEtapa(etapa.etapaNum, etapa.nombre))!;
       const empaquetado = new DocumentosZip(carpeta);
       for (const doc of documentos) {
         await empaquetado.agregar(doc);
@@ -191,6 +191,11 @@ export class EmpresasListAllComponent implements OnInit {
     })));
 
     await descargarZip(zip, `${e.nombre} ${this.fechaArchivo()}.zip`);
+  }
+
+  private nombreCarpetaEtapa(etapaNum: number, nombre: string): string {
+    const limpio = nombre.replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80);
+    return limpio ? `Etapa ${etapaNum} - ${limpio}` : `Etapa ${etapaNum}`;
   }
 
   private slug(nombre: string): string {
