@@ -6,9 +6,11 @@ import { requireAuth } from '../../middlewares/auth.middleware';
 import { requirePermission } from '../../middlewares/permission.middleware';
 import { requireSubrol } from '../../middlewares/subrol.middleware';
 import {
+  crearEtapaHandler,
   crearHandler,
   crearRequisitoPersonalizadoHandler,
   detalleHandler,
+  eliminarEtapaHandler,
   eliminarHandler,
   eliminarRequisitoPersonalizadoHandler,
   actualizarRequisitoHandler,
@@ -16,6 +18,8 @@ import {
   eliminarRequisitoHandler,
   kpisHandler,
   listarEtapaHandler,
+  listarEtapasHandler,
+  renombrarEtapaHandler,
   listarRequisitosHandler,
   listarTodasHandler,
   subirRequisitoHandler,
@@ -24,6 +28,10 @@ import {
 
 const router = Router();
 
+router.get('/etapas', requireAuth, requirePermission('documentos.leer'), requireSubrol('EMPRESAS_CHINAS'), listarEtapasHandler);
+router.post('/etapas', requireAuth, requirePermission('documentos.editar'), requireSubrol('EMPRESAS_CHINAS'), crearEtapaHandler);
+router.patch('/etapas/:num', requireAuth, requirePermission('documentos.editar'), requireSubrol('EMPRESAS_CHINAS'), renombrarEtapaHandler);
+router.delete('/etapas/:num', requireAuth, requirePermission('documentos.editar'), requireSubrol('EMPRESAS_CHINAS'), eliminarEtapaHandler);
 router.get('/etapa/:etapaNum/requisitos', requireAuth, requirePermission('documentos.leer'), requireSubrol('EMPRESAS_CHINAS'), listarRequisitosHandler);
 router.post('/etapa/:etapaNum/requisitos', requireAuth, requirePermission('documentos.crear'), requireSubrol('EMPRESAS_CHINAS'), crearRequisitoPersonalizadoHandler);
 router.patch('/requisitos/:id', requireAuth, requirePermission('documentos.editar'), requireSubrol('EMPRESAS_CHINAS'), actualizarRequisitoHandler);

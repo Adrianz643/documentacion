@@ -3,17 +3,18 @@
 <nav aria-label="breadcrumb" class="gd-breadcrumb">
   <ol class="breadcrumb mb-0">
     <li class="breadcrumb-item"><a routerLink="/empresas-chinas/todas">Empresas Chinas</a></li>
-    <li class="breadcrumb-item active" aria-current="page">Etapa 3: Firma Electrónica</li>
+    <li class="breadcrumb-item active" aria-current="page">Etapa 3: {{ nombreEtapa() }}</li>
   </ol>
 </nav>
 <div class="d-flex align-items-center mb-3">
   <span class="me-2 text-primary fs-5" aria-hidden="true"><i class="fi fi-rr-signature"></i></span>
   <div>
-    <h1 class="gd-page-title mb-0">Etapa 3: Firma Electrónica</h1>
+    <h1 class="gd-page-title mb-0">Etapa 3: {{ nombreEtapa() }}</h1>
     <p class="text-muted small mb-0">Vista general por empresa de los requisitos y documentos correspondientes a la Etapa 3.</p>
   </div>
   <div class="ms-auto d-flex align-items-center gap-2">
     <div class="input-group input-group-sm" style="width:200px"><input type="search" class="form-control" placeholder="Buscar empresa…" [value]="search()" (input)="search.set($any($event.target).value)" aria-label="Buscar"/><span class="input-group-text"><i class="fi fi-rr-search"></i></span></div>
+    <app-gestor-etapas [etapaNum]="3"/>
     <app-gestor-columnas-etapa [etapaNum]="3" [columns]="columnas()" (toggled)="toggleColumna($event)" (cambio)="cargarRequisitos(); cargar()"/>
     <button *appOcultoParaVisor class="btn btn-sm btn-primary gd-btn-primary" (click)="agregarEmpresa(modalNuevaEmpresa)">＋ Agregar empresa</button>
   </div>

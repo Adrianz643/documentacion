@@ -10,6 +10,7 @@ import JSZip from 'jszip';
 import { DocumentosZip, descargarZip } from '../../../shared/utils/descargas';
 import { agregarComplementoDatos } from '../../../shared/utils/complemento-datos';
 import { EmpresaChinaRequisito, EtapaRequisito, TableColumn } from '../../../core/models/index';
+import { GestorEtapasComponent } from '../../../shared/components/gestor-etapas/gestor-etapas.component';
 import { GestorColumnasEtapaComponent } from '../../../shared/components/gestor-columnas-etapa/gestor-columnas-etapa.component';
 import { valorCelda } from '../../../shared/utils/valor-requisito';
 import { OcultoParaVisorDirective } from '../../../shared/directives/oculto-para-visor.directive';
@@ -22,7 +23,7 @@ const ETAPA_NUM = 5;
 @Component({
   selector: 'app-etapa5-otros',
   standalone: true,
-  imports: [QuitarValorRequisitoComponent, CommonModule, DatePipe, RouterLink, ReactiveFormsModule, NgbPaginationModule, NgbTooltipModule, GestorColumnasEtapaComponent, OcultoParaVisorDirective],
+  imports: [GestorEtapasComponent, QuitarValorRequisitoComponent, CommonModule, DatePipe, RouterLink, ReactiveFormsModule, NgbPaginationModule, NgbTooltipModule, GestorColumnasEtapaComponent, OcultoParaVisorDirective],
   templateUrl: './etapa5-otros.component.html',
   styleUrl: './etapa5-otros.component.scss'
 })
@@ -40,6 +41,7 @@ export class Etapa5OtrosComponent implements OnInit {
   pageSize     = signal(10);
   page         = signal(1);
 
+  nombreEtapa = computed(() => this.service.etapas().find(etapa => etapa.num === ETAPA_NUM)?.nombre ?? '');
   requisitos = signal<EtapaRequisito[]>([]);
   columnas   = signal<TableColumn[]>([]);
   valorCelda = valorCelda;

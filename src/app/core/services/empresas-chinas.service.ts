@@ -1,10 +1,10 @@
 // Autor: Adrian Alejandro Vazquez Zambrano · Contacto: adrian.ale.1130@gmail.com
 // Archivo de autoría de Adrian Alejandro Vazquez Zambrano. Su distribución o modificación requiere su permiso expreso.
 
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { EmpresaChina, EmpresaChinaRequisito, EtapaRequisito, KpiEmpresasChinas, TipoCampo } from '../models';
+import { Observable, tap } from 'rxjs';
+import { EmpresaChina, EmpresaChinaRequisito, EtapaChina, EtapaRequisito, KpiEmpresasChinas, TipoCampo } from '../models';
 import { environment } from '../../../environments/environment';
 
 export interface FilaEtapaChina extends EmpresaChina {
@@ -14,6 +14,7 @@ export interface FilaEtapaChina extends EmpresaChina {
 
 export interface EtapaDetalle {
   etapaNum: number;
+  nombre: string;
   requisitosEstado: { req: EtapaRequisito; valor: EmpresaChinaRequisito | undefined }[];
   checkList: boolean;
 }
@@ -37,6 +38,28 @@ export class EmpresasChinasService {
 
   listarRequisitos(etapaNum: number): Observable<EtapaRequisito[]> {
     return this.http.get<EtapaRequisito[]>(`${this.base}/etapa/${etapaNum}/requisitos`);
+  }
+
+  etapas = signal<EtapaChina[]>([]);
+
+  cargarEtapas(): void {
+    this.http.get<EtapaChina[]>(`${this.base}/etapas`).subscribe({ next: (etapas) => this.etapas.set(etapas) });
+  }
+
+  nombreEtapa(num: number): string {
+    return this.etapas().find((etapa) => etapa.num === num)?.nombre ?? '';
+  }
+
+  crearEtapa(nombre: string): Observable<EtapaChina[]> {
+    return this.http.post<EtapaChina[]>(`${this.base}/etapas`, { nombre }).pipe(tap((etapas) => this.etapas.set(etapas)));
+  }
+
+  renombrarEtapa(num: number, nombre: string): Observable<EtapaChina[]> {
+    return this.http.patch<EtapaChina[]>(`${this.base}/etapas/${num}`, { nombre }).pipe(tap((etapas) => this.etapas.set(etapas)));
+  }
+
+  eliminarEtapa(num: number): Observable<EtapaChina[]> {
+    return this.http.delete<EtapaChina[]>(`${this.base}/etapas/${num}`).pipe(tap((etapas) => this.etapas.set(etapas)));
   }
 
   crearRequisito(etapaNum: number, descripcion: string, tipoCampo: TipoCampo): Observable<EtapaRequisito[]> {

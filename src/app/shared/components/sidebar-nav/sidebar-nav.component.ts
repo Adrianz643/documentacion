@@ -5,6 +5,7 @@ import { Component, signal, input, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
+import { EmpresasChinasService } from '../../../core/services/empresas-chinas.service';
 
 interface NavItem { label:string; icon:string; route:string; children?:NavItem[]; subrol?:string; }
 
@@ -33,9 +34,10 @@ function filtrarPorSubrol(items: NavItem[], tieneSubrol: (clave: string) => bool
 })
 export class SidebarNavComponent {
   private auth = inject(AuthService);
+  private empresasChinas = inject(EmpresasChinasService);
   expanded = signal<Set<string>>(new Set());
 
-  private todosLosItems = signal<NavItem[]>([
+  private todosLosItems = computed<NavItem[]>(() => [
     { label:'Inicio',        icon:'fi-rr-home', route:'/dashboard' },
     { label:'Empresas',      icon:'fi-rr-building', route:'/empresas'  },
     { label:'Documentos',    icon:'fi-rr-folder', route:'#', children:[
@@ -49,11 +51,7 @@ export class SidebarNavComponent {
         ]},
       ]},
       { label:'Empresas Chinas', icon:'fi-rr-globe', route:'#', subrol:'EMPRESAS_CHINAS', children:[
-        { label:'Etapa 1: Aprobación del nombre de la empresa y estatutos', icon:'fi-rr-document', route:'/empresas-chinas/etapa/1' },
-        { label:'Etapa 2: Registro Fiscal RFC',                              icon:'fi-rr-document', route:'/empresas-chinas/etapa/2' },
-        { label:'Etapa 3: Firma Electrónica',                                icon:'fi-rr-document', route:'/empresas-chinas/etapa/3' },
-        { label:'Etapa 4: Apertura de cuenta bancaria corporativa',          icon:'fi-rr-document', route:'/empresas-chinas/etapa/4' },
-        { label:'Etapa 5: Otros',                                            icon:'fi-rr-document', route:'/empresas-chinas/etapa/5' },
+        ...this.empresasChinas.etapas().map(etapa => ({ label:`Etapa ${etapa.num}: ${etapa.nombre}`, icon:'fi-rr-document', route:`/empresas-chinas/etapa/${etapa.num}` })),
       ]},
     ]},
     { label:'Usuarios',      icon:'fi-rr-user', route:'/usuarios'       },
@@ -61,6 +59,10 @@ export class SidebarNavComponent {
     { label:'Actividad',     icon:'fi-rr-clock', route:'/actividad'      },
     { label:'Papelera',      icon:'fi-rr-trash', route:'/papelera'       },
   ]);
+
+  constructor() {
+    if (this.auth.tieneSubrol('EMPRESAS_CHINAS')) this.empresasChinas.cargarEtapas();
+  }
 
   navItems = computed(() => {
     const base = this.auth.esVisor()

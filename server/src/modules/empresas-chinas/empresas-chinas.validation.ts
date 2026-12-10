@@ -25,8 +25,8 @@ function optionalString(body: Body, campo: string, maxLength: number, etiqueta: 
 
 export function parseEtapaNumParam(value: string | undefined): number {
   const etapaNum = Number(value);
-  if (!Number.isInteger(etapaNum) || etapaNum < 1 || etapaNum > 5) {
-    throw new HttpError(400, 'La etapa debe ser un numero entre 1 y 5');
+  if (!Number.isInteger(etapaNum) || etapaNum < 1 || etapaNum > 255) {
+    throw new HttpError(400, 'El numero de etapa es invalido');
   }
   return etapaNum;
 }
@@ -92,6 +92,15 @@ export function parseActualizarRequisitoInput(body: unknown): ActualizarRequisit
     descripcion: parseNombreColumna(b),
     tipoCampo: b.tipoCampo === undefined ? undefined : parseTipoColumna(b),
   };
+}
+
+export function parseNombreEtapaInput(body: unknown): string {
+  const b = (body ?? {}) as Body;
+  const nombre = typeof b.nombre === 'string' ? b.nombre.trim() : '';
+  if (!nombre || nombre.length > 200) {
+    throw new HttpError(400, 'El nombre de la etapa es requerido y no puede exceder 200 caracteres');
+  }
+  return nombre;
 }
 
 export function parseCrearRequisitoPersonalizadoInput(body: unknown): CrearRequisitoPersonalizadoInput {

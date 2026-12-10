@@ -17,6 +17,12 @@ export interface DocumentoDTO {
   createdAt: string;
 }
 
+export interface EtapaChinaDTO {
+  num: number;
+  nombre: string;
+  personalizada: boolean;
+}
+
 export interface EtapaRequisitoDTO {
   id: number;
   etapaNum: number;
@@ -69,6 +75,7 @@ export interface FilaEtapaDTO extends EmpresaChinaDTO {
 
 export interface EtapaDetalleDTO {
   etapaNum: number;
+  nombre: string;
   requisitosEstado: { req: EtapaRequisitoDTO; valor: EmpresaChinaRequisitoDTO | undefined }[];
   checkList: boolean;
 }

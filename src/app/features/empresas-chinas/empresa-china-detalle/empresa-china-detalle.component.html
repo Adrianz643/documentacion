@@ -68,7 +68,7 @@
   @for (etapa of etapasDetalle(); track etapa.etapaNum; let last = $last) {
     <div class="gd-card p-4" [class.mb-4]="!last">
       <div class="gd-section-header">
-        <h2 class="gd-section-title-plain">Requisitos — Etapa {{ etapa.etapaNum }}</h2>
+        <h2 class="gd-section-title-plain">Requisitos — Etapa {{ etapa.etapaNum }}: {{ etapa.nombre }}</h2>
         <span class="gd-badge" [class.gd-badge-cero]="!etapa.checkList">Check List: {{ etapa.checkList ? 'Completo' : 'Pendiente' }}</span>
       </div>
       <div class="gd-req-list">

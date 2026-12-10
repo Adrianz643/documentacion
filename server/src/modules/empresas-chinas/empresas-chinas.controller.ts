@@ -12,6 +12,7 @@ import {
   parseCrearRequisitoPersonalizadoInput,
   parseEtapaNumParam,
   parseIdParam,
+  parseNombreEtapaInput,
   parseActualizarRequisitoInput,
 } from './empresas-chinas.validation';
 
@@ -20,6 +21,28 @@ export const uploadMiddleware = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_ARCHIVO_BYTES },
 }).single('archivo');
+
+export const listarEtapasHandler = asyncHandler(async (_req: Request, res: Response) => {
+  res.status(200).json(await service.listarEtapas());
+});
+
+export const crearEtapaHandler = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.auth) throw new HttpError(401, 'No autenticado');
+  const etapas = await service.crearEtapa(parseNombreEtapaInput(req.body), req.auth);
+  res.status(201).json(etapas);
+});
+
+export const renombrarEtapaHandler = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.auth) throw new HttpError(401, 'No autenticado');
+  const etapas = await service.renombrarEtapa(parseEtapaNumParam(req.params.num), parseNombreEtapaInput(req.body), req.auth);
+  res.status(200).json(etapas);
+});
+
+export const eliminarEtapaHandler = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.auth) throw new HttpError(401, 'No autenticado');
+  const etapas = await service.eliminarEtapa(parseEtapaNumParam(req.params.num), req.auth);
+  res.status(200).json(etapas);
+});
 
 export const listarRequisitosHandler = asyncHandler(async (req: Request, res: Response) => {
   const etapaNum = parseEtapaNumParam(req.params.etapaNum);

@@ -11,5 +11,6 @@ export const EMPRESAS_CHINAS_ROUTES: Routes = [
   { path: 'etapa/3', loadComponent: () => import('./etapa3-firma/etapa3-firma.component').then(m => m.Etapa3FirmaComponent), title: 'Etapa 3' },
   { path: 'etapa/4', loadComponent: () => import('./etapa4-bancaria/etapa4-bancaria.component').then(m => m.Etapa4BancariaComponent), title: 'Etapa 4' },
   { path: 'etapa/5', loadComponent: () => import('./etapa5-otros/etapa5-otros.component').then(m => m.Etapa5OtrosComponent), title: 'Etapa 5' },
+  { path: 'etapa/:num', loadComponent: () => import('./etapa-dinamica/etapa-dinamica.component').then(m => m.EtapaDinamicaComponent), title: 'Etapa' },
   { path: ':id', loadComponent: () => import('./empresa-china-detalle/empresa-china-detalle.component').then(m => m.EmpresaChinaDetalleComponent), title: 'Detalle de empresa china' },
 ];

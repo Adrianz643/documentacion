@@ -146,7 +146,7 @@ export class EmpresasListAllComponent implements OnInit {
     for (const etapa of detalle.etapas) {
       doc.setFontSize(12);
       doc.setTextColor(40);
-      doc.text(`Etapa ${etapa.etapaNum} · Check List: ${etapa.checkList ? 'Completo' : 'Pendiente'}`, 14, siguienteY + 10);
+      doc.text(`Etapa ${etapa.etapaNum}: ${etapa.nombre} · Check List: ${etapa.checkList ? 'Completo' : 'Pendiente'}`, 14, siguienteY + 10);
       autoTable(doc, {
         startY: siguienteY + 13,
         head: [['Código', 'Requisito', 'Valor / Documento', 'Fecha', 'Estado']],

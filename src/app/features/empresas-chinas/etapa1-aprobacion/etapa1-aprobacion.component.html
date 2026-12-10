@@ -5,7 +5,7 @@
   <ol class="breadcrumb mb-0">
     <li class="breadcrumb-item"><a routerLink="/empresas-chinas/todas">Empresas Chinas</a></li>
     <li class="breadcrumb-item active" aria-current="page">
-      Etapa 1: Aprobación del nombre de la empresa y estatutos
+      Etapa 1: {{ nombreEtapa() }}
     </li>
   </ol>
 </nav>
@@ -14,7 +14,7 @@
   <span class="me-2 text-primary fs-5" aria-hidden="true"><i class="fi fi-rr-menu-burger"></i></span>
   <div>
     <h1 class="gd-page-title mb-0">
-      Etapa 1: Aprobación del nombre de la empresa y estatutos
+      Etapa 1: {{ nombreEtapa() }}
     </h1>
     <p class="text-muted small mb-0">
       Vista general por empresa de los requisitos y documentos correspondientes a la Etapa 1.
@@ -28,6 +28,7 @@
              aria-label="Buscar empresa"/>
       <span class="input-group-text" aria-hidden="true"><i class="fi fi-rr-search"></i></span>
     </div>
+    <app-gestor-etapas [etapaNum]="1"/>
     <app-gestor-columnas-etapa [etapaNum]="1" [columns]="columnas()" (toggled)="toggleColumna($event)" (cambio)="cargarRequisitos(); cargar()"/>
     <button *appOcultoParaVisor class="btn btn-sm btn-primary gd-btn-primary" (click)="agregarEmpresa(modalNuevaEmpresa)">
       <i class="fi fi-rr-plus"></i> Agregar empresa

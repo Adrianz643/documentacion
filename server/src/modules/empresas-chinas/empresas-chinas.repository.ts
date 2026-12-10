@@ -8,6 +8,7 @@ import type {
   EmpresaChinaRequisitoDocumentoRow,
   EmpresaChinaRequisitoValorRow,
   EmpresaChinaRow,
+  EtapaChinaRow,
   EtapaRequisitoRow,
 } from '../../types/db.types';
 import type { CrearEmpresaChinaInput, CrearRequisitoPersonalizadoInput } from './empresas-chinas.types';
@@ -48,6 +49,64 @@ const VALOR_JOIN = `
   INNER JOIN etapa_requisitos er ON er.id = ecr.requisito_id AND er.deleted_at IS NULL
   WHERE ecr.deleted_at IS NULL
 `;
+
+export async function findEtapas(): Promise<EtapaChinaRow[]> {
+  const [rows] = await pool.execute<EtapaChinaRow[]>(
+    `SELECT num, nombre, personalizada FROM etapas_china WHERE deleted_at IS NULL ORDER BY num`,
+  );
+  return rows;
+}
+
+export async function findEtapaPorNum(num: number): Promise<EtapaChinaRow | null> {
+  const [rows] = await pool.execute<EtapaChinaRow[]>(
+    `SELECT num, nombre, personalizada FROM etapas_china WHERE num = ? AND deleted_at IS NULL LIMIT 1`,
+    [num],
+  );
+  return rows[0] ?? null;
+}
+
+export async function crearEtapa(nombre: string, columnasIniciales: number, actorId: number): Promise<number> {
+  const connection: PoolConnection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    const [siguienteRows] = await connection.execute<RowDataPacket[]>(
+      `SELECT COALESCE(MAX(num), 0) + 1 AS siguiente FROM etapas_china FOR UPDATE`,
+    );
+    const num = Number(siguienteRows[0]?.siguiente ?? 1);
+    await connection.execute<ResultSetHeader>(
+      `INSERT INTO etapas_china (num, nombre, personalizada, creado_por, modificado_por) VALUES (?, ?, 1, ?, ?)`,
+      [num, nombre, actorId, actorId],
+    );
+    for (let indice = 1; indice <= columnasIniciales; indice++) {
+      await connection.execute<ResultSetHeader>(
+        `INSERT INTO etapa_requisitos (etapa_num, codigo, descripcion, tipo_campo, personalizado, creado_por, modificado_por)
+         VALUES (?, ?, ?, 'archivo', 0, ?, ?)`,
+        [num, `${num}.${indice}`, `Columna ${indice}`, actorId, actorId],
+      );
+    }
+    await connection.commit();
+    return num;
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
+}
+
+export async function actualizarEtapa(num: number, nombre: string, actorId: number): Promise<void> {
+  await pool.execute<ResultSetHeader>(
+    `UPDATE etapas_china SET nombre = ?, modificado_por = ? WHERE num = ? AND deleted_at IS NULL`,
+    [nombre, actorId, num],
+  );
+}
+
+export async function eliminarEtapa(num: number, actorId: number): Promise<void> {
+  await pool.execute<ResultSetHeader>(
+    `UPDATE etapas_china SET deleted_at = NOW(), modificado_por = ? WHERE num = ? AND personalizada = 1 AND deleted_at IS NULL`,
+    [actorId, num],
+  );
+}
 
 export async function findRequisitosPorEtapa(etapaNum: number): Promise<EtapaRequisitoRow[]> {
   const [rows] = await pool.execute<EtapaRequisitoRow[]>(

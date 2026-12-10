@@ -9,6 +9,7 @@ import type {
   EmpresaChinaRequisitoDocumentoRow,
   EmpresaChinaRequisitoValorRow,
   EmpresaChinaRow,
+  EtapaChinaRow,
   EtapaRequisitoRow,
 } from '../../types/db.types';
 import * as actividadService from '../actividad/actividad.service';
@@ -22,6 +23,7 @@ import type {
   EmpresaChinaDTO,
   EmpresaChinaDetalleDTO,
   EmpresaChinaRequisitoDTO,
+  EtapaChinaDTO,
   EtapaDetalleDTO,
   EtapaRequisitoDTO,
   FilaEtapaDTO,
@@ -30,13 +32,8 @@ import type {
 
 const EMPRESA_ID_CHINAS = 2;
 
-const NOMBRES_ETAPA: Record<number, string> = {
-  1: 'Aprobación del nombre de la empresa y estatutos',
-  2: 'Registro Fiscal RFC',
-  3: 'Firma Electrónica',
-  4: 'Apertura de cuenta bancaria corporativa',
-  5: 'Otros',
-};
+const MAX_ETAPAS = 50;
+const COLUMNAS_INICIALES_ETAPA = 5;
 
 function mapEmpresa(row: EmpresaChinaRow): EmpresaChinaDTO {
   return {
@@ -105,7 +102,82 @@ async function mapValores(valores: EmpresaChinaRequisitoValorRow[]): Promise<Map
   return new Map(valores.map((v) => [v.id, mapValor(v, documentosPorValor.get(v.id) ?? [])]));
 }
 
+function mapEtapa(row: EtapaChinaRow): EtapaChinaDTO {
+  return { num: row.num, nombre: row.nombre, personalizada: row.personalizada === 1 };
+}
+
+async function asegurarEtapa(etapaNum: number): Promise<EtapaChinaRow> {
+  const etapa = await repository.findEtapaPorNum(etapaNum);
+  if (!etapa) {
+    throw new HttpError(404, 'Etapa no encontrada');
+  }
+  return etapa;
+}
+
+function exigirSuperadmin(actor: { rol: string }): void {
+  if (actor.rol.toLowerCase() !== 'superadmin') {
+    throw new HttpError(403, 'No tienes permiso para editar etapas');
+  }
+}
+
+export async function listarEtapas(): Promise<EtapaChinaDTO[]> {
+  const rows = await repository.findEtapas();
+  return rows.map(mapEtapa);
+}
+
+export async function crearEtapa(nombre: string, actor: { sub: number; rol: string }): Promise<EtapaChinaDTO[]> {
+  exigirSuperadmin(actor);
+  const existentes = await repository.findEtapas();
+  if (existentes.length >= MAX_ETAPAS) {
+    throw new HttpError(400, `No se pueden crear mas de ${MAX_ETAPAS} etapas`);
+  }
+  const num = await repository.crearEtapa(nombre, COLUMNAS_INICIALES_ETAPA, actor.sub);
+  void actividadService.registrar({
+    usuarioId: actor.sub,
+    modulo: 'EMPRESAS_CHINAS',
+    accion: 'crear',
+    descripcion: `Agregó la Etapa ${num}: "${nombre}"`,
+    referenciaTabla: 'etapas_china',
+    referenciaId: num,
+  });
+  return listarEtapas();
+}
+
+export async function renombrarEtapa(num: number, nombre: string, actor: { sub: number; rol: string }): Promise<EtapaChinaDTO[]> {
+  exigirSuperadmin(actor);
+  const etapa = await asegurarEtapa(num);
+  await repository.actualizarEtapa(num, nombre, actor.sub);
+  void actividadService.registrar({
+    usuarioId: actor.sub,
+    modulo: 'EMPRESAS_CHINAS',
+    accion: 'editar',
+    descripcion: `Renombró la Etapa ${num} de "${etapa.nombre}" a "${nombre}"`,
+    referenciaTabla: 'etapas_china',
+    referenciaId: num,
+  });
+  return listarEtapas();
+}
+
+export async function eliminarEtapa(num: number, actor: { sub: number; rol: string }): Promise<EtapaChinaDTO[]> {
+  exigirSuperadmin(actor);
+  const etapa = await asegurarEtapa(num);
+  if (etapa.personalizada !== 1) {
+    throw new HttpError(400, 'Solo se pueden eliminar etapas creadas por un usuario');
+  }
+  await repository.eliminarEtapa(num, actor.sub);
+  void actividadService.registrar({
+    usuarioId: actor.sub,
+    modulo: 'EMPRESAS_CHINAS',
+    accion: 'eliminar',
+    descripcion: `Eliminó la Etapa ${num}: "${etapa.nombre}"`,
+    referenciaTabla: 'etapas_china',
+    referenciaId: num,
+  });
+  return listarEtapas();
+}
+
 export async function listarRequisitosPorEtapa(etapaNum: number): Promise<EtapaRequisitoDTO[]> {
+  await asegurarEtapa(etapaNum);
   const rows = await repository.findRequisitosPorEtapa(etapaNum);
   return rows.map(mapRequisito);
 }
@@ -127,6 +199,7 @@ export async function crearRequisitoPersonalizado(
   input: CrearRequisitoPersonalizadoInput,
   actorId: number,
 ): Promise<EtapaRequisitoDTO[]> {
+  await asegurarEtapa(etapaNum);
   const id = await repository.crearRequisitoPersonalizado(etapaNum, input, actorId);
   void actividadService.registrar({
     usuarioId: actorId,
@@ -187,6 +260,7 @@ export async function eliminarRequisitoPersonalizado(id: number, actorId: number
 }
 
 export async function listarEtapa(etapaNum: number): Promise<FilaEtapaDTO[]> {
+  await asegurarEtapa(etapaNum);
   const [empresas, valores, checklist] = await Promise.all([
     repository.findEmpresasActivas(),
     repository.findValoresPorEtapa(etapaNum),
@@ -220,7 +294,8 @@ export async function obtenerDetalle(id: number): Promise<EmpresaChinaDetalleDTO
     throw new HttpError(404, 'Empresa no encontrada');
   }
 
-  const [requisitos, valores, checklist] = await Promise.all([
+  const [etapasCatalogo, requisitos, valores, checklist] = await Promise.all([
+    repository.findEtapas(),
     repository.findTodosRequisitos(),
     repository.findValoresPorEmpresa(id),
     repository.findChecklistPorEmpresa(id),
@@ -236,10 +311,11 @@ export async function obtenerDetalle(id: number): Promise<EmpresaChinaDetalleDTO
     checklistPorEtapa.set(row.etapa_num, row.completada === 1);
   }
 
-  const etapas: EtapaDetalleDTO[] = [1, 2, 3, 4, 5].map((etapaNum) => {
+  const etapas: EtapaDetalleDTO[] = etapasCatalogo.map(({ num: etapaNum, nombre }) => {
     const requisitosEtapa = requisitos.filter((r) => r.etapa_num === etapaNum);
     return {
       etapaNum,
+      nombre,
       requisitosEstado: requisitosEtapa.map((req) => ({
         req: mapRequisito(req),
         valor: valoresPorCodigo.get(req.codigo),
@@ -257,7 +333,7 @@ export async function listarTodas(): Promise<EmpresaChinaDTO[]> {
 }
 
 export async function obtenerKpis(): Promise<KpiEmpresasChinasDTO> {
-  const filas = await repository.countPorEtapaYEstado();
+  const [filas, etapasCatalogo] = await Promise.all([repository.countPorEtapaYEstado(), repository.findEtapas()]);
 
   let total = 0;
   let enProceso = 0;
@@ -265,9 +341,10 @@ export async function obtenerKpis(): Promise<KpiEmpresasChinasDTO> {
   let finalizadas = 0;
 
   const porEtapa = new Map<number, { empresas: number; completadas: number; enProceso: number; pendientes: number }>();
-  for (let etapa = 1; etapa <= 5; etapa++) {
-    porEtapa.set(etapa, { empresas: 0, completadas: 0, enProceso: 0, pendientes: 0 });
+  for (const etapa of etapasCatalogo) {
+    porEtapa.set(etapa.num, { empresas: 0, completadas: 0, enProceso: 0, pendientes: 0 });
   }
+  const nombresEtapa = new Map(etapasCatalogo.map((etapa) => [etapa.num, etapa.nombre]));
 
   for (const fila of filas) {
     const cantidad = Number(fila.total);
@@ -288,7 +365,7 @@ export async function obtenerKpis(): Promise<KpiEmpresasChinasDTO> {
 
   const progresoPorEtapa = Array.from(porEtapa.entries()).map(([etapa, datos]) => ({
     etapa,
-    nombre: NOMBRES_ETAPA[etapa] ?? `Etapa ${etapa}`,
+    nombre: nombresEtapa.get(etapa) ?? `Etapa ${etapa}`,
     ...datos,
   }));
 

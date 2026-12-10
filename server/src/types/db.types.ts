@@ -230,6 +230,12 @@ export interface EmpresaChinaRow extends RowDataPacket {
   updated_at: Date;
 }
 
+export interface EtapaChinaRow extends RowDataPacket {
+  num: number;
+  nombre: string;
+  personalizada: number;
+}
+
 export interface EtapaRequisitoRow extends RowDataPacket {
   id: number;
   etapa_num: number;

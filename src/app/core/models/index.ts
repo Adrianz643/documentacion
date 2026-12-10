@@ -51,6 +51,7 @@ export interface EmpresaChina { id: number; codigo: string; nombre: string; repr
 export interface EtapaRequisito { id: number; etapaNum: number; codigo: string; descripcion: string; tipoCampo: TipoCampo; personalizado?: boolean; }
 export interface EmpresaChinaRequisito { id: number; empresaChinaId: number; requisitoId: number; requisito?: EtapaRequisito; documentoId?: number; documento?: Documento; documentos?: Documento[]; valorTexto?: string; completado: boolean; }
 export interface EmpresaChinaEtapaChecklist { id: number; empresaChinaId: number; etapaNum: number; completada: boolean; completadaEn?: string; }
+export interface EtapaChina { num: number; nombre: string; personalizada: boolean; }
 export interface KpiEmpresasChinas { total: number; enProceso: number; pendientes: number; finalizadas: number; progresoPorEtapa: { etapa: number; nombre: string; empresas: number; completadas: number; enProceso: number; pendientes: number; }[]; }
 export interface ConfiguracionNotificacion { id: number; empresaId: number; tipo: string; delMes: number; activa: boolean; }
 export interface NotificacionLog { id: number; tipo: string; titulo: string; cuerpo: string; ruta: string; leida: boolean; diasRestantes: number; createdAt: string; }
