@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generadoEn": "2026-12-10T13:56:44.827Z",
+  "generadoEn": "2026-12-10T14:04:48.136Z",
   "alertEmail": "adrian.ale.1130@gmail.com",
   "archivos": {
     ".editorconfig": "08fe692cae5731d5ff601317e427ce338b9879472552ad1c9e41e8146a99d9d8",
@@ -45,7 +45,7 @@
     "public/favicon.ico": "f9102be80297c0529207607be5277b4f90bca89d65988fa1771b91c7894e815f",
     "public/logo.jpeg": "2f99803db2d45339242ec2329c1d041f74cfa074949194d2b9909d5c0e75c3f0",
     "schema.sql": "a0a6587fd198a1a9ed579ad6377a7c6c35bc3ca7276c7ba4aa22ec369e404a43",
-    "server/.env.example": "b1426df3d184fe371d47a55181c3e4074ce0e05d579484f41d4aa0cad7d84298",
+    "server/.env.example": "8a96454f26cf5ac082466f7dba7debcc708cba8428afbf4154af2632f6530819",
     "server/.gitignore": "1f445054c4e8cbe772fc61d4b905963fc92f5a9a1b0798c0f097865ef9742a42",
     "server/package-lock.json": "fc91d8dc56bd8935e73e6f6d5475681a47f36b5aae92d8806b48e23e6b6e9993",
     "server/package.json": "c4e79982b86e8f92be80f1b0f1f6288e1b9a3483d861da3cb4df7b569a4a30b0",
@@ -331,5 +331,5 @@
     "tsconfig.app.json": "5ece380d9e13c55ad0b11ab26d629af3f229ad56cf70bcd006e77d857699eaaf",
     "tsconfig.json": "2ca6fb8277e4834a60428dd938708cff8ad3ee798207c0bdbde1135bc43cd468"
   },
-  "firma": "pTg3Vhz9xgkrzOgZuOhrSwwuM0xjEIixrrDm9TdsckvzugB49M8tZsFJqD8FeGNGU1HbgOe06fCo/kuKQf8bBw=="
+  "firma": "zuGQKI/zPFxa26WGHvgtvG4weDVOfDhiyxOzIrvExFlPspQRS7+PeSZxkfD8ZJeuw3PBJiSyu7zdx5a638LeDg=="
 }
