@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generadoEn": "2026-12-10T13:44:38.548Z",
+  "generadoEn": "2026-12-10T13:49:50.775Z",
   "alertEmail": "adrian.ale.1130@gmail.com",
   "archivos": {
     ".editorconfig": "08fe692cae5731d5ff601317e427ce338b9879472552ad1c9e41e8146a99d9d8",
@@ -306,7 +306,7 @@
     "src/app/shared/components/column-manager/column-manager.component.ts": "36d7634a5e9bafa03011bccf68ac0cc10956e5ef14088603b628f0f78b1c1b3c",
     "src/app/shared/components/file-upload/file-upload.component.ts": "e052ecbae044285e756dfe1478d84e3cbc4f1b95bc44c200dac87d8ba7d17a37",
     "src/app/shared/components/gestor-columnas-etapa/gestor-columnas-etapa.component.ts": "ad2fee7d28096ad1dc377ad4b1c16d9c4da1871dc7f1465362990c750cb8037f",
-    "src/app/shared/components/gestor-etapas/gestor-etapas.component.ts": "3f34644abe955292e5e480cfe9e7dfc96c4a521ae056066349f6c6ab54e6afc2",
+    "src/app/shared/components/gestor-etapas/gestor-etapas.component.ts": "d16886064bc7abb0f09ef5be744e87bdf47689010f4b4ca6347efc584bf80406",
     "src/app/shared/components/header/header.component.html": "1df7df77329822cf179316bf76828c587a564fd5f3b4cb7e739d434dd752d1d1",
     "src/app/shared/components/header/header.component.scss": "374861b752062b2d29b4f07d6180c8172864d18a1704396e58fe57db06bd917b",
     "src/app/shared/components/header/header.component.ts": "5f8c563c0459f2e01cde11ff568b05ad3fb501b78c1a9b65061b6d501ad263be",
@@ -331,5 +331,5 @@
     "tsconfig.app.json": "5ece380d9e13c55ad0b11ab26d629af3f229ad56cf70bcd006e77d857699eaaf",
     "tsconfig.json": "2ca6fb8277e4834a60428dd938708cff8ad3ee798207c0bdbde1135bc43cd468"
   },
-  "firma": "XqX5pPr3C+smmCWPWM01s5cl1mUbWMquKMlGiN44OSdcAdjS5bsdc44NQ6dSjzDMlfLOj5XE3ZgIMK5do+etDw=="
+  "firma": "+8OgRMKy5ha4ypEulDpjop5gmRcCBU7SVSIZjU46I/vUXCdp9WRF+AY5JFX9/zFmFDB0GFbjnNGPZhbwq/qTAg=="
 }

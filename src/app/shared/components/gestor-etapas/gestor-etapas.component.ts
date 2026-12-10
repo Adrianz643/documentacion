@@ -19,7 +19,9 @@ import { EmpresasChinasService } from '../../../core/services/empresas-chinas.se
         <button type="button" class="btn btn-sm btn-outline-secondary" ngbDropdownToggle aria-label="Gestionar etapas">✎ Etapas</button>
         <div ngbDropdownMenu>
           <button ngbDropdownItem type="button" (click)="abrirRenombrar(modalRenombrar)">Cambiar nombre de esta etapa</button>
-          <button ngbDropdownItem type="button" (click)="abrirNueva(modalNueva)">＋ Agregar etapa</button>
+          @if (etapaNum() === 1) {
+            <button ngbDropdownItem type="button" (click)="abrirNueva(modalNueva)">＋ Agregar etapa</button>
+          }
           @if (etapaActual()?.personalizada) {
             <button ngbDropdownItem type="button" class="text-danger" (click)="abrirEliminar(modalEliminar)">Eliminar esta etapa</button>
           }
