@@ -1,13 +1,21 @@
 // Autor: Adrian Alejandro Vazquez Zambrano · Contacto: adrian.ale.1130@gmail.com
 // Archivo de autoría de Adrian Alejandro Vazquez Zambrano. Su distribución o modificación requiere su permiso expreso.
 
-import { Component, signal, input, inject, computed } from '@angular/core';
+import { Component, signal, input, inject, computed, effect, untracked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { EmpresasChinasService } from '../../../core/services/empresas-chinas.service';
 
 interface NavItem { label:string; icon:string; route:string; children?:NavItem[]; subrol?:string; }
+
+const ETAPAS_BASE = [
+  { num: 1, nombre: 'Aprobación del nombre de la empresa y estatutos' },
+  { num: 2, nombre: 'Registro Fiscal RFC' },
+  { num: 3, nombre: 'Firma Electrónica' },
+  { num: 4, nombre: 'Apertura de cuenta bancaria corporativa' },
+  { num: 5, nombre: 'Otros' },
+];
 
 const OCULTOS_PARA_VISOR = new Set(['Usuarios', 'Configuración', 'Actividad', 'Papelera']);
 
@@ -51,7 +59,7 @@ export class SidebarNavComponent {
         ]},
       ]},
       { label:'Empresas Chinas', icon:'fi-rr-globe', route:'#', subrol:'EMPRESAS_CHINAS', children:[
-        ...this.empresasChinas.etapas().map(etapa => ({ label:`Etapa ${etapa.num}: ${etapa.nombre}`, icon:'fi-rr-document', route:`/empresas-chinas/etapa/${etapa.num}` })),
+        ...(this.empresasChinas.etapas().length ? this.empresasChinas.etapas() : ETAPAS_BASE).map(etapa => ({ label:`Etapa ${etapa.num}: ${etapa.nombre}`, icon:'fi-rr-document', route:`/empresas-chinas/etapa/${etapa.num}` })),
       ]},
     ]},
     { label:'Usuarios',      icon:'fi-rr-user', route:'/usuarios'       },
@@ -61,7 +69,9 @@ export class SidebarNavComponent {
   ]);
 
   constructor() {
-    if (this.auth.tieneSubrol('EMPRESAS_CHINAS')) this.empresasChinas.cargarEtapas();
+    effect(() => {
+      if (this.auth.tieneSubrol('EMPRESAS_CHINAS')) untracked(() => this.empresasChinas.cargarEtapas());
+    });
   }
 
   navItems = computed(() => {

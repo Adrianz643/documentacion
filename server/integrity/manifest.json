@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generadoEn": "2026-12-10T13:33:30.479Z",
+  "generadoEn": "2026-12-10T13:44:38.548Z",
   "alertEmail": "adrian.ale.1130@gmail.com",
   "archivos": {
     ".editorconfig": "08fe692cae5731d5ff601317e427ce338b9879472552ad1c9e41e8146a99d9d8",
@@ -313,7 +313,7 @@
     "src/app/shared/components/quitar-valor-requisito/quitar-valor-requisito.component.ts": "da9d7a55cf74f86d0999cec25c9ecf61a7e82daa874d561ce4706ff21a7dedba",
     "src/app/shared/components/sidebar-nav/sidebar-nav.component.html": "4fc35a3691e74fb91f499110bdb039b9ab12bbb874c658cf4f6411fc09ab01ed",
     "src/app/shared/components/sidebar-nav/sidebar-nav.component.scss": "6d093e3f23774dd1b534c404ef30327148ed8174ed990c0d452c8d90797beb95",
-    "src/app/shared/components/sidebar-nav/sidebar-nav.component.ts": "4b7dcb4365b614ff19743f2a3382d875f634e5b66f442f6f92fa33dff53905b5",
+    "src/app/shared/components/sidebar-nav/sidebar-nav.component.ts": "6166852fb510176935e58d0c65e086290c08b7e2b37876198761815fda1db2ed",
     "src/app/shared/directives/has-role.directive.ts": "633142a3b3af6344de958e3538744644ff3dccad8c8ad75d8fb9abe1360e218d",
     "src/app/shared/directives/oculto-para-visor.directive.ts": "08237a8bd348b2a422a3c343315fdb29a42d00411b0c0f285010ac7ac1f85d3b",
     "src/app/shared/pipes/file-size.pipe.ts": "d8ed08a3fe7d5fd2c4f6d2607e2c21a22fe534adf92322fd00fffcc3e2f75dd6",
@@ -331,5 +331,5 @@
     "tsconfig.app.json": "5ece380d9e13c55ad0b11ab26d629af3f229ad56cf70bcd006e77d857699eaaf",
     "tsconfig.json": "2ca6fb8277e4834a60428dd938708cff8ad3ee798207c0bdbde1135bc43cd468"
   },
-  "firma": "hk7Og7B6fHJzTbcc1d5ftUhi0H/kuChdJ6hKnxSyTNUkZQEsJzr18xu2ZOEnBy/vjn0q3abMjzaQKPTXD0UODA=="
+  "firma": "XqX5pPr3C+smmCWPWM01s5cl1mUbWMquKMlGiN44OSdcAdjS5bsdc44NQ6dSjzDMlfLOj5XE3ZgIMK5do+etDw=="
 }
